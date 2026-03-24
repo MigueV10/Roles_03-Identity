@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using CarreraModel = _03_identity.Models.Carreras;
 
 namespace _03_identity.Pages
 {
@@ -64,7 +65,7 @@ namespace _03_identity.Pages
                 .Where(c => !c.Borrado)
                 .ToListAsync();
 
-            CarrerasList = new SelectList(carreras, nameof(Carreras.ID), nameof(Carreras.Nombre));
+            CarrerasList = new SelectList(carreras, nameof(CarreraModel.ID), nameof(CarreraModel.Nombre));
 
             var estados = Enum.GetValues(typeof(Alumnos.Estados))
                 .Cast<Alumnos.Estados>()
