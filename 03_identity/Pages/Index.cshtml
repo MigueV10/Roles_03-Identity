@@ -1,0 +1,94 @@
+@page
+@using System.Linq
+@model IndexModel
+@{
+    ViewData["Title"] = "Alumnos";
+}
+
+@if (!Model.IsAuthenticated)
+{
+    <div class="alert alert-warning mt-4" role="alert">
+        Debes iniciar sesión para consultar el módulo de alumnos.
+    </div>
+    <div class="mt-4 text-secondary">
+        Miguel Angel Samano Lopez | No. Control 21091097
+    </div>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <h1 class="h3 mb-1">Alumnos</h1>
+                    <div class="text-muted">Consulta y gestiona el registro institucional.</div>
+                </div>
+                @if (Model.CanRegister)
+                {
+                    <a asp-page="/Create" class="btn btn-primary">
+                        <i class="fa-solid fa-user-plus me-1"></i> Registrar
+                    </a>
+                }
+            </div>
+
+            <h5 class="mb-3">Lista de alumnos</h5>
+
+            @if (Model.alumnos == null || !Model.alumnos.Any())
+            {
+                <div class="text-muted">No hay datos</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Control</th>
+                                <th>Nombre completo</th>
+                                <th>Estado</th>
+                                <th>Carrera</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Borrado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var alumno in Model.alumnos)
+                            {
+                                var nombreCompleto = string.Join(" ", new[] { alumno.Nombre, alumno.Ap1, alumno.Ap2 }.Where(s => !string.IsNullOrWhiteSpace(s)));
+                                <tr>
+                                    <td>@alumno.NC</td>
+                                    <td>@nombreCompleto</td>
+                                    <td>@(alumno.Estado?.ToString()?.Replace("_", " ") ?? "")</td>
+                                    <td>@alumno.Carreras?.Nombre</td>
+                                    <td>@alumno.Correo</td>
+                                    <td>@alumno.Telefono</td>
+                                    <td>@(alumno.Borrado ? "Sí" : "No")</td>
+                                    <td>
+                                        @if (Model.CanManage)
+                                        {
+                                            <a asp-page="/Details" asp-route-id="@alumno.ID" class="btn btn-sm btn-info text-white me-1" title="Ver">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+                                            <a asp-page="/Edit" asp-route-id="@alumno.ID" class="btn btn-sm btn-warning text-dark me-1" title="Editar">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <a asp-page="/Delete" asp-route-id="@alumno.ID" class="btn btn-sm btn-danger text-white" title="Eliminar">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+}

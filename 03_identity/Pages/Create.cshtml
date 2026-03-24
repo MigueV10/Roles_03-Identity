@@ -1,0 +1,98 @@
+@page
+@model _03_identity.Pages.CreateModel
+@{
+    ViewData["Title"] = "Registrar";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-1">Registrar</h1>
+            <div class="text-muted">Lista de alumnos</div>
+        </div>
+        <a asp-page="/Index" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+
+    <form method="post" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-md-4">
+            <label asp-for="Alumno.NC" class="form-label"></label>
+            <input asp-for="Alumno.NC" class="form-control" />
+            <span asp-validation-for="Alumno.NC" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="Alumno.Correo" class="form-label"></label>
+            <input asp-for="Alumno.Correo" class="form-control" />
+            <span asp-validation-for="Alumno.Correo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Alumno.Nombre" class="form-label"></label>
+            <input asp-for="Alumno.Nombre" class="form-control" />
+            <span asp-validation-for="Alumno.Nombre" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.Ap1" class="form-label"></label>
+            <input asp-for="Alumno.Ap1" class="form-control" />
+            <span asp-validation-for="Alumno.Ap1" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.Ap2" class="form-label"></label>
+            <input asp-for="Alumno.Ap2" class="form-control" />
+            <span asp-validation-for="Alumno.Ap2" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Alumno.FechaNacimiento" class="form-label"></label>
+            <input asp-for="Alumno.FechaNacimiento" class="form-control" type="date" />
+            <span asp-validation-for="Alumno.FechaNacimiento" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.Genero" class="form-label"></label>
+            <select asp-for="Alumno.Genero" class="form-select" asp-items="Model.GenerosList"></select>
+            <span asp-validation-for="Alumno.Genero" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.EstadosR" class="form-label">Estado (Catálogo)</label>
+            <select asp-for="Alumno.EstadosR" class="form-select" asp-items="Model.EstadosRList"></select>
+            <span asp-validation-for="Alumno.EstadosR" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Alumno.Telefono" class="form-label"></label>
+            <input asp-for="Alumno.Telefono" class="form-control" />
+            <span asp-validation-for="Alumno.Telefono" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.Promedio" class="form-label"></label>
+            <input asp-for="Alumno.Promedio" class="form-control" />
+            <span asp-validation-for="Alumno.Promedio" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Alumno.Deuda" class="form-label"></label>
+            <input asp-for="Alumno.Deuda" class="form-control" />
+            <span asp-validation-for="Alumno.Deuda" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Alumno.CarrerasID" class="form-label">Carrera</label>
+            <select asp-for="Alumno.CarrerasID" class="form-select" asp-items="Model.CarrerasList"></select>
+            <span asp-validation-for="Alumno.CarrerasID" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Alumno.Estado" class="form-label">Estado académico</label>
+            <select asp-for="Alumno.Estado" class="form-select" asp-items="Model.EstadosList"></select>
+            <span asp-validation-for="Alumno.Estado" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,14 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using _03_identity
+@using _03_identity.Data
+@using _03_identity.Models
+@using _03_identity.Tools
+@using _03_identity.Authorization
+@using Microsoft.AspNetCore.Authorization
+@namespace _03_identity.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IAuthorizationService AuthorizationService
+//le decimos que en nuestras oaginas va a ver un logaritmo basado en nuestros services..
+
+
+/*Declaro el paquete para que todas las paginas tomen ese modelo en esa pagina*/
